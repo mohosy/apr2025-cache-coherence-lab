@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cache Coherence Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Cache Coherence Lab</h1>
+      <p>Interactive MESI simulator for multi-core cache-line coherence behavior.</p>
+    </header>
+
+    <section class="controls">
+      <div class="row">
+        <label>Core
+          <select id="coreSelect"></select>
+        </label>
+        <label>Line
+          <select id="lineSelect"></select>
+        </label>
+        <label>Action
+          <select id="actionSelect">
+            <option value="READ">READ</option>
+            <option value="WRITE">WRITE</option>
+          </select>
+        </label>
+        <button id="runOpBtn">Run Op</button>
+        <button id="randomOpBtn">Random Op</button>
+        <button id="resetBtn" class="danger">Reset</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="matrix-card">
+        <h2>MESI Matrix</h2>
+        <table id="stateTable"></table>
+      </div>
+
+      <aside class="panel">
+        <h2>System Metrics</h2>
+        <div class="stats">
+          <article><span>Bus Reads</span><strong id="busReadStat">0</strong></article>
+          <article><span>Bus ReadX</span><strong id="busReadXStat">0</strong></article>
+          <article><span>Invalidations</span><strong id="invalidateStat">0</strong></article>
+          <article><span>Total Ops</span><strong id="opStat">0</strong></article>
+        </div>
+
+        <h2>Last Operation</h2>
+        <pre id="lastOpView">No operation executed yet.</pre>
+
+        <h2>Bus Trace</h2>
+        <ul id="traceList" class="trace-list"></ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
